@@ -1,29 +1,33 @@
-
 .card-container {
-    width: 500px;
+    width: 100%;
+    max-width: 500px;
     margin: 30px auto;
     padding: 20px;
     background-color: #01060c;
     color: white;
     border-radius: 10px;
-
 }
-.card-container:hover {
+
+@media (max-width: 768px) {
+    .card-container:hover {
     background-color: #1a1f2b;
     transition: background-color 0.3s ease;
     animation: pulse 1s infinite;
 }
 h3{
+    color: #3bec7c;
     text-align: center;
     font-weight: bold;
     font-family: 'JetBrains Mono', monospace;
     padding: 10px;
 }
 p{
-    color: #14c755;
+    color: #3bec7c;
 }
+}
+
 header {
-    background-color:rgba(50, 32, 92, 0.2);
+    background-color:rgba(149, 241, 153, 0.1);
     padding: 20px;
     text-align: center;
     color: white;

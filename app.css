@@ -1,6 +1,5 @@
 /* Importar una fuente que parezca de consola */
 /* @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&display=swap'); */
-
 :root {
     --color-fondo: #131B31;
     --color-texto: #2d3436;
@@ -394,3 +393,4 @@ button {
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
+/*para ver bien en celular*/
