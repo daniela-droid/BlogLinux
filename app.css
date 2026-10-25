@@ -96,6 +96,41 @@ p{
     font-size: 0.72rem;
 }
 
+.search-results:not(:empty) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.search-suggestion {
+    display: block;
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #dfeaf4;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.search-suggestion-title,
+.search-suggestion-context {
+    display: block;
+}
+
+.search-suggestion-context {
+    margin-top: 3px;
+    color: #aab8c6;
+}
+
+.search-suggestion:hover,
+.search-suggestion:focus {
+    background: rgba(136, 177, 151, 0.18);
+    color: #fff;
+    text-decoration: none;
+}
+
 .search-highlight {
     padding: 0 2px;
     border-radius: 3px;
@@ -140,7 +175,7 @@ p{
 }
 
 .nav-link i {
-    width: 18px;
+    width: 16px;
     text-align: center;
     color:#4d4c72;
 }
@@ -281,16 +316,47 @@ body.sidebar-collapsed .nav-link {
 .submenu-group {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 14px;
     padding-top: 4px;
 }
 
 .submenu-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     color: #88B197;
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-bottom: 2px;
+}
+
+.submenu-group summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.submenu-group summary::-webkit-details-marker {
+    display: none;
+}
+
+.submenu-group-caret {
+    font-size: 0.65rem;
+    transition: transform 0.2s ease;
+}
+
+.submenu-group[open] .submenu-group-caret {
+    transform: rotate(180deg);
+}
+
+.submenu-group > a {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.submenu-group > a:hover {
+    background: transparent;
 }
 
 .nav-submenu a {

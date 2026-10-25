@@ -21,12 +21,14 @@
     </div>
 
     <!-- <div class="sidebar-search">
-      <label class="sr-only" for="site-search">Buscar en el sitio</label>
+      <label class="sr-only" for="site-search">Buscar en todo el sitio</label>
       <i class="fas fa-search" aria-hidden="true"></i>
-      <input id="site-search" type="search" placeholder="Buscar..." autocomplete="off">
+      <input id="site-search" type="search" placeholder="Buscar en todo el sitio..." autocomplete="off"
+        aria-controls="search-results" aria-expanded="false">
+      <div id="search-results" class="search-results"></div>
       <div id="search-status" class="search-status" aria-live="polite"></div>
-    </div> -->
-    <div>
+    </div>
+    <div> -->
       <br>
     </div>
     <nav class="sidebar-menu" aria-label="Navegación principal">
@@ -51,22 +53,32 @@
       <div class="nav-accordion">
         <details class="nav-details">
           <summary class="nav-link accordion-toggle">
-            <span>Writups-Dockerlabs</span>
+            <span>WritUps-Dockerlabs</span>
             <i class="fas fa-chevron-down submenu-caret"></i>
           </summary>
           <div class="nav-submenu">
-            <div class="submenu-group">
-              <span class="submenu-label">Máquinas Muy faciles</span>
-              <!-- <a href="#" target="_blank" rel="noreferrer"></a>
-              <a href="#" target="_blank" rel="noreferrer"></a>
-              <a href="#" target="_blank" rel="noreferrer"></a> -->
-            </div>
-            <div class="submenu-group">
-              <span class="submenu-label">Máquinas Faciles</span>
-              <a href="./maquinas/wargames.html" >Wargames</a>
-              <a href="./maquinas/grooti.html"  >Grooti</a>
-              <a href="#" target="_blank" rel="noreferrer"></a>
-            </div>
+            <details class="submenu-group">
+              <summary class="submenu-label">
+                <span>Máquinas Muy fáciles</span>
+                <i class="fas fa-chevron-down submenu-group-caret" aria-hidden="true"></i>
+              </summary>
+              <p>
+              <a href="./maquinas/tproot.html"  >Tproot</a><p>
+              <a href="./maquinas/firstmyhacking.html" >FirstMyHacking</a><p>
+            </details>
+            <details class="submenu-group">
+              <summary class="submenu-label">
+                <span>Máquinas Fáciles</span>
+                <i class="fas fa-chevron-down submenu-group-caret" aria-hidden="true"></i>
+              </summary>
+              <p>
+              <a href="./maquinas/wargames.html" >Wargames</a><p>
+              <a href="./maquinas/grooti.html"  >Grooti</a><p>
+              <a href="./maquinas/winfake.html" >Winfake</a><p>
+              <a href="./maquinas/Obsession.html" >Obsession</a><p>
+
+
+            </details>
           </div>
         </details>
       </div>
@@ -79,9 +91,9 @@
             <i class="fas fa-chevron-down submenu-caret"></i>
           </summary>
           <div class="nav-submenu">
-            <a href="https://example.com/proyecto-1" target="_blank" rel="noreferrer">Lab 1</a>
-            <a href="https://example.com/proyecto-2" target="_blank" rel="noreferrer">Lab 2</a>
-            <a href="https://example.com/proyecto-3" target="_blank" rel="noreferrer">Lab 3</a>
+            <a href="./proyectos/lamp.html" >Entorno LAMP</a>
+            <a href="#" >Lab 2</a>
+            <a href="#" >Lab 3</a>
           </div>
         </details>
       </div>
@@ -105,7 +117,8 @@
 </header>
    
     <div class="card-container">
-      <p>Explora mis proyectos y habilidades en desarrollo web y administración de sistemas.</p>
+      <p>Este sitio web está diseñado para compartir información y recursos relacionados con Linux, seguridad informática y administración de sistemas.</p>
+      <p>Explora mis proyectos o Laboratorios que he realizado de manera autodidacta.</p>
       <p>Utiliza el menú lateral para navegar por las diferentes secciones.</p>
       <p>También puedes buscar contenido específico utilizando la barra de búsqueda.</p>
       

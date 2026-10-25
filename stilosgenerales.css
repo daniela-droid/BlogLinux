@@ -6,6 +6,48 @@
     background-color: #01060c;
     color: white;
     border-radius: 10px;
+    position: relative;
+    isolation: isolate;
+}
+
+@property --card-border-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.card-container::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(
+        from var(--card-border-angle),
+        transparent 0deg 245deg,
+        #39ff14 285deg,
+        #b7ff00 300deg,
+        transparent 335deg 360deg
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    filter: drop-shadow(0 0 5px rgba(57, 255, 20, 0.85));
+    pointer-events: none;
+    animation: rotate-card-border 4s linear infinite;
+}
+
+@keyframes rotate-card-border {
+    to {
+        --card-border-angle: 360deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-container::before {
+        animation: none;
+        background: linear-gradient(90deg, #39ff14, #b7ff00);
+    }
 }
 
 @media (max-width: 768px) {
@@ -15,7 +57,7 @@
     animation: pulse 1s infinite;
 }
 h3{
-    color: #3bec7c;
+    color: #07421d;
     text-align: center;
     font-weight: bold;
     font-family: 'JetBrains Mono', monospace;

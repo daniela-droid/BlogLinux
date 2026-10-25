@@ -1,51 +1,52 @@
-.body {
-            background-color: #000000 !important;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
+/* BORRAMOS LA LÍNEA DEL @MEDIA PARA QUE FUNCIONE EN TU COMPUTADORA */
 
-        .visor-pdf {
-            width: 90%;
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 20px;
-            background: #66bd6e;
-            border-radius: 12px;
-            box-shadow: 0 0 15px rgba(0, 0, 0, .4);
-            box-sizing: border-box;
-        }
+.visor-pdf {
+  width: 90%;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #66bd6e; /* Tu nuevo fondo verde claro */
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, .4);
+  box-sizing: border-box; /* Clave para que no se descuadre */
+}
 
-        .visor-pdf h1 {
-            color: rgb(67, 228, 18);
-            font-family: Arial, sans-serif;
-            margin-top: 0;
-        }
+.visor-pdf h1 {
+  color: rgb(67, 228, 18);
+  font-family: Arial, sans-serif;
+}
 
-        .visor-pdf iframe {
-            width: 100%;
-            height: 700px;
-            border: none;
-            border-radius: 8px;
-            background: white;
-        }
+.visor-pdf iframe {
+  width: 100%;
+  height: 700px; /* ¡Ahora sí se aplicarán estos 700px de alto! */
+  border: none;
+  border-radius: 8px;
+  background: white;
+}
 
-        .back-link {
-            color: rgb(3, 3, 3);
-            text-decoration: none;
-            padding: 15px 25px;
-            background-color: #5cc965;
-            border-radius: 5px;
-            cursor: pointer;
-            font-family: Arial, sans-serif;
-            font-weight: bold;
-            display: inline-block;
-            margin-top: 20px;
-            margin-left: 30px;
-        }
+body {
+  background-color: #000000; /* El fondo negro por fin se activará */
+  color: #fff;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
 
-        .back-link:hover {
-            background-color: #12a1cc;
-            transition: 0.3s;
-        }
+.back-link {
+  color: rgb(3, 3, 3);
+  text-decoration: none;
+  padding: 15px 25px;
+  background-color: #5cc965;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  display: inline-block; /* Permite que el botón respete los márgenes */
+  margin-top: 20px;
+  margin-left: 30px;
+}
+
+.back-link:hover {
+  background-color: #12a1cc;
+  transition: 0.3s;
+}

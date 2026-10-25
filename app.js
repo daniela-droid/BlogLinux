@@ -39,32 +39,162 @@ function initSidebarSearch() {
     const mobileToggle = document.getElementById('sidebar-mobile-toggle');
 
     if (searchInput) {
-        searchInput.addEventListener('input', () => {
-            const query = searchInput.value.trim().toLowerCase();
-            const groups = document.querySelectorAll('.nav-details');
+        const searchResults = document.getElementById('search-results');
+        const normalize = (text) => text
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase();
+        let searchIndexPromise;
+        let searchRequest = 0;
 
-            groups.forEach((group) => {
-                const textNodes = group.querySelectorAll('a, .accordion-toggle span');
-                let match = false;
+        const getSearchIndex = () => {
+            if (!searchIndexPromise) {
+                const pageLinks = [
+                    ...document.querySelectorAll('.sidebar-header a[href], .sidebar-menu a[href]')
+                ];
+                const pages = new Map();
 
-                textNodes.forEach((node) => {
-                    const text = (node.textContent || '').toLowerCase();
-                    const isMatch = text.includes(query);
-                    node.classList.toggle('search-match', isMatch);
-                    if (isMatch) match = true;
+                pageLinks.forEach((link) => {
+                    const url = new URL(link.href, window.location.href);
+                    if (url.origin !== window.location.origin || !url.pathname.endsWith('.html')) return;
+
+                    url.hash = '';
+                    const key = url.href;
+                    const page = pages.get(key) || {
+                        url: key,
+                        label: link.textContent.trim(),
+                        sections: [],
+                        text: '',
+                        title: ''
+                    };
+
+                    let parent = link.parentElement;
+                    while (parent && parent !== document.querySelector('.sidebar-menu')) {
+                        if (parent.matches('details')) {
+                            const summary = parent.querySelector(':scope > summary');
+                            if (summary) page.sections.unshift(summary.textContent.trim());
+                        }
+                        parent = parent.parentElement;
+                    }
+
+                    page.sections = [...new Set(page.sections)];
+                    pages.set(key, page);
                 });
 
-                group.open = !!query && match;
-            });
+                const currentPage = {
+                    url: window.location.href.split('#')[0],
+                    label: document.title || 'Página actual',
+                    sections: [],
+                    text: document.querySelector('main')?.textContent.trim() || '',
+                    title: document.title || 'Página actual'
+                };
+                pages.set(currentPage.url, currentPage);
 
-            if (searchStatus) {
-                searchStatus.textContent = query
-                    ? (document.querySelector('.search-match') ? `Mostrando coincidencias para "${searchInput.value.trim()}"` : 'No hay coincidencias en el menú')
-                    : '';
+                const pageEntries = [...pages.values()];
+                const fetches = window.location.protocol === 'file:'
+                    ? []
+                    : pageEntries
+                        .filter((page) => page.url !== currentPage.url)
+                        .map(async (page) => {
+                            const response = await fetch(page.url);
+                            if (!response.ok) {
+                                throw new Error(`No se pudo cargar ${page.url}: ${response.status}`);
+                            }
+
+                            const html = await response.text();
+                            const parsedPage = new DOMParser().parseFromString(html, 'text/html');
+                            page.title = parsedPage.title.trim() || page.label;
+                            const content = parsedPage.body.cloneNode(true);
+                            content.querySelectorAll('script, style, nav, .back-link').forEach((node) => node.remove());
+                            const pdfTitles = [...content.querySelectorAll('iframe[title]')]
+                                .map((frame) => frame.title);
+                            page.text = `${content.textContent} ${pdfTitles.join(' ')}`.replace(/\s+/g, ' ').trim();
+                        });
+
+                searchIndexPromise = Promise.allSettled(fetches).then((results) => ({
+                    pages: pageEntries,
+                    failures: results.filter((result) => result.status === 'rejected').length,
+                    localFile: window.location.protocol === 'file:'
+                }));
             }
 
+            return searchIndexPromise;
+        };
+
+        const makeSnippet = (text, query) => {
+            const normalizedText = normalize(text);
+            const matchAt = normalizedText.indexOf(query);
+            if (matchAt < 0) return text.slice(0, 120);
+
+            const start = Math.max(0, matchAt - 45);
+            const end = Math.min(text.length, matchAt + query.length + 75);
+            return `${start > 0 ? '…' : ''}${text.slice(start, end)}${end < text.length ? '…' : ''}`;
+        };
+
+        searchInput.addEventListener('input', async () => {
+            const query = normalize(searchInput.value.trim());
+            const request = ++searchRequest;
+            if (searchResults) searchResults.replaceChildren();
+
             if (!query) {
-                groups.forEach((group) => group.removeAttribute('open'));
+                searchInput.setAttribute('aria-expanded', 'false');
+                if (searchStatus) searchStatus.textContent = '';
+                return;
+            }
+
+            if (searchStatus) searchStatus.textContent = 'Buscando en las páginas del sitio...';
+
+            const { pages, failures, localFile } = await getSearchIndex();
+            if (request !== searchRequest) return;
+
+            const matches = pages.filter((page) =>
+                normalize(`${page.title} ${page.label} ${page.sections.join(' ')} ${page.text}`).includes(query)
+            );
+
+            if (searchResults) {
+                matches.slice(0, 8).forEach((page) => {
+                    const suggestion = document.createElement('a');
+                    suggestion.className = 'search-suggestion';
+                    suggestion.href = page.url;
+
+                    const title = document.createElement('strong');
+                    title.className = 'search-suggestion-title';
+                    title.textContent = page.sections.length
+                        ? `${page.label} — ${page.sections.join(' / ')}`
+                        : page.title;
+                    suggestion.appendChild(title);
+
+                    const snippet = makeSnippet(page.text || page.title, query);
+                    if (snippet) {
+                        const context = document.createElement('span');
+                        context.className = 'search-suggestion-context';
+                        context.textContent = snippet;
+                        suggestion.appendChild(context);
+                    }
+                    searchResults.appendChild(suggestion);
+                });
+            }
+
+            searchInput.setAttribute('aria-expanded', String(matches.length > 0));
+
+            if (searchStatus) {
+                if (matches.length) {
+                    searchStatus.textContent = `${matches.length} página${matches.length === 1 ? '' : 's'} encontrada${matches.length === 1 ? '' : 's'}`;
+                } else if (localFile) {
+                    searchStatus.textContent = 'Abre el sitio con Live Server para buscar dentro de todas las páginas.';
+                } else if (failures) {
+                    searchStatus.textContent = `No hubo coincidencias; no se pudieron revisar ${failures} página${failures === 1 ? '' : 's'}.`;
+                } else {
+                    searchStatus.textContent = 'No se encontraron coincidencias en las páginas del sitio.';
+                }
+
+                if (matches.length && localFile) {
+                    searchStatus.textContent += ' Para buscar contenido, abre el sitio con Live Server.';
+                }
+
+                if (matches.length && !localFile) {
+                    searchStatus.textContent += ' El contenido dentro de PDFs incrustados no se indexa.';
+                }
             }
         });
     }
