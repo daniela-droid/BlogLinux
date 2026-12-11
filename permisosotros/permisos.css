@@ -24,6 +24,33 @@
   background: white;
 }
 
+.pdf-mobile-pages {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .visor-pdf.pdf-js-ready iframe {
+    display: none;
+  }
+
+  .visor-pdf.pdf-js-ready .pdf-mobile-pages {
+    display: grid;
+    gap: 12px;
+  }
+
+  .pdf-mobile-pages .pdf-page {
+    width: 100%;
+    aspect-ratio: var(--page-ratio);
+    background: #fff;
+  }
+
+  .pdf-mobile-pages canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
 body {
   background-color: #000000; /* El fondo negro por fin se activará */
   color: #fff;
