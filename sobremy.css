@@ -16,14 +16,16 @@ h3{
     gap: 10px;
 }
 
-img{
-    width: 80px !important; 
-    height: 80px !important; 
+.nav-profile-img{
+    width: 96px !important;
+    height: 96px !important;
     border-radius: 50% !important; /* Redonda */
-    
+    border: 2px solid rgba(61, 255, 132, 0.38);
     box-shadow: 0 4px 15px rgba(9, 132, 227, 0.2);
     object-fit: cover;
-    filter: none; 
+    object-position: 50% 25%;
+    image-rendering: auto;
+    filter: none;
 }
 body{
     background-color:#131B31 ;

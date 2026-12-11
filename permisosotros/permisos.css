@@ -12,7 +12,7 @@
 }
 
 .visor-pdf h1 {
-  color: rgb(67, 228, 18);
+  color: #000;
   font-family: Arial, sans-serif;
 }
 
@@ -49,4 +49,7 @@ body {
 .back-link:hover {
   background-color: #12a1cc;
   transition: 0.3s;
+}
+h1{
+  color:#015809;
 }
