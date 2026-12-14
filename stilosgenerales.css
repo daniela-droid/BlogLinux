@@ -57,7 +57,7 @@
     animation: pulse 1s infinite;
 }
 h3{
-    color: #07421d;
+    color: #1ef16f;
     text-align: center;
     font-weight: bold;
     font-family: 'JetBrains Mono', monospace;
@@ -69,7 +69,7 @@ p{
 }
 
 header {
-    background-color:rgba(149, 241, 153, 0.1);
+    background-color: #1a1525;
     padding: 20px;
     text-align: center;
     color: white;
